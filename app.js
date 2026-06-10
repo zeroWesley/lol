@@ -20,12 +20,12 @@ const state = {
   mode: "matchup",
   rank: "all",
   favorites: [],
+  weights: { matchup: 45, tier: 20, proficiency: 20, composition: 15 },
   matchupLane: "上路",
   matchupEnemy: null,
   targetLane: "中路",
   ally: Object.fromEntries(LANES.map(lane => [lane, null])),
   enemy: Object.fromEntries(LANES.map(lane => [lane, null])),
-  history: [],
   picker: { type: null, team: null, lane: "全部", selected: null }
 };
 
@@ -58,26 +58,27 @@ function restore() {
     Object.assign(state, {
       rank: saved.rank ?? state.rank,
       favorites: saved.favorites ?? [],
+      weights: { ...state.weights, ...saved.weights },
       matchupLane: saved.matchupLane ?? state.matchupLane,
       matchupEnemy: saved.matchupEnemy ?? null,
       targetLane: saved.targetLane ?? state.targetLane,
       ally: { ...state.ally, ...saved.ally },
-      enemy: { ...state.enemy, ...saved.enemy },
-      history: saved.history ?? []
+      enemy: { ...state.enemy, ...saved.enemy }
     });
   } catch {}
 }
 
 function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    rank: state.rank, favorites: state.favorites, matchupLane: state.matchupLane,
+    rank: state.rank, favorites: state.favorites, weights: state.weights, matchupLane: state.matchupLane,
     matchupEnemy: state.matchupEnemy, targetLane: state.targetLane,
-    ally: state.ally, enemy: state.enemy, history: state.history
+    ally: state.ally, enemy: state.enemy
   }));
 }
 
 function renderAll() {
   $("#rankSelect").value = state.rank;
+  renderWeightControls();
   renderLaneButtons($("#matchupLanes"), state.matchupLane, lane => {
     state.matchupLane = lane;
     state.matchupEnemy = null;
@@ -90,6 +91,32 @@ function renderAll() {
   renderFavorites();
   renderMatchupInput();
   renderDraft();
+}
+
+function renderWeightControls() {
+  const config = [
+    ["matchup", "对位"],
+    ["tier", "梯度"],
+    ["proficiency", "熟练度"],
+    ["composition", "阵容"]
+  ];
+  config.forEach(([key]) => {
+    const input = $(`#${key}Weight`);
+    const output = $(`#${key}WeightValue`);
+    if (input) input.value = state.weights[key];
+    if (output) output.textContent = `${state.weights[key]}%`;
+  });
+  const ordered = config
+    .map(([key, label]) => ({ key, label, value: Number(state.weights[key]) }))
+    .sort((a, b) => b.value - a.value);
+  const profile = ordered[0].value === ordered[1].value ? "均衡推荐" : `${ordered[0].label}优先`;
+  $("#weightProfile").textContent = `当前：${profile}`;
+  $("#weightSummary").textContent = profile;
+}
+
+function refreshVisibleResults() {
+  if ($("#matchupResult .result-header") && state.matchupEnemy) runMatchup({ saveHistory: false });
+  if ($("#draftResult .result-header")) runDraft({ saveHistory: false });
 }
 
 function renderLaneButtons(container, active, onSelect, includeAll = false) {
@@ -122,17 +149,6 @@ function renderMatchupInput() {
     ? `<img src="${icon(enemy)}" alt=""><span><strong>${enemy.displayTitle}</strong><small>${state.matchupLane}对位 · 点击更换</small></span>`
     : `<span class="empty-portrait">＋</span><span><strong>选择敌方英雄</strong><small>将按${state.matchupLane}筛选</small></span>`;
   $("#enemyPicker").classList.toggle("empty", !enemy);
-  const recent = state.history.filter(item => item.type === "matchup").slice(0, 5);
-  $("#matchupHistory").innerHTML = recent.length
-    ? recent.map((item, index) => `<button class="recent-item" data-index="${index}">${item.lane} vs ${byId(item.enemyId)?.displayTitle ?? "未知"}</button>`).join("")
-    : `<span class="field-label">暂无记录</span>`;
-  $("#matchupHistory").querySelectorAll("[data-index]").forEach((button, index) => {
-    button.addEventListener("click", () => {
-      const item = recent[index];
-      state.matchupLane = item.lane; state.matchupEnemy = item.enemyId;
-      renderAll(); runMatchup();
-    });
-  });
 }
 
 function laneCandidates(lane, excluded = []) {
@@ -183,24 +199,75 @@ function matchupEstimate(champion, opponent, lane) {
   return Math.max(43, Math.min(59, rate));
 }
 
+function normalizedWeights() {
+  const total = Object.values(state.weights).reduce((sum, value) => sum + Number(value), 0) || 1;
+  return Object.fromEntries(Object.entries(state.weights).map(([key, value]) => [key, Number(value) / total]));
+}
+
+function tierStrength(champion, stat) {
+  const gameWinRate = stat?.winRate ? stat.winRate * 100 : 49 + hashScore(champion.id + "tier") * 4;
+  const pickRate = stat?.pickRate ? stat.pickRate * 100 : hashScore(champion.id + "pick") * 5;
+  return Math.max(25, Math.min(90, 48 + (gameWinRate - 50) * 7 + Math.min(pickRate, 12) * 1.4));
+}
+
+function compositionStrength(champion, composition) {
+  if (!composition) return 52;
+  let value = 48;
+  if (composition.needMagic && champion.roles.includes("法师")) value += 24;
+  if (composition.needFrontline && champion.roles.some(role => role === "坦克" || role === "战士")) value += 22;
+  if (composition.needControl && champion.roles.some(role => ["法师", "辅助", "坦克"].includes(role))) value += 18;
+  if (!composition.needMagic && champion.roles.includes("法师")) value += 3;
+  return Math.min(95, value);
+}
+
 function scoreChampion(champion, lane, contextKey, composition = null, opponent = null) {
   const stat = state.stats.get(champion.id);
-  const gameWinRate = stat?.winRate ? stat.winRate * 100 : 49 + hashScore(champion.id + lane) * 4;
   const matchupWinRate = matchupEstimate(champion, opponent, lane);
   const signal = counterSignal(champion, opponent);
-  const gameWinContribution = (gameWinRate - 50) * 0.75;
-  const matchupContribution = matchupWinRate === null ? 0 : (matchupWinRate - 50) * 3.2;
-  const explicitCounterBonus = signal.directCounter ? 6 : signal.counteredByOpponent ? -5 : 0;
-  const popularity = stat?.pickRate ? Math.min(stat.pickRate * 8, 0.8) : hashScore(contextKey + champion.id) * 0.5;
-  const favorite = state.favorites.includes(champion.id) ? 1.8 : 0;
-  const laneFit = laneIds[lane]?.has(champion.id) ? 2 : 0;
-  let compositionBonus = 0;
-  if (composition) {
-    if (composition.needMagic && champion.roles.includes("法师")) compositionBonus += 3;
-    if (composition.needFrontline && (champion.roles.includes("坦克") || champion.roles.includes("战士"))) compositionBonus += 2.5;
-    if (composition.needControl && ["法师", "辅助", "坦克"].some(role => champion.roles.includes(role))) compositionBonus += 1.5;
-  }
-  return 50 + gameWinContribution + matchupContribution + explicitCounterBonus + popularity + favorite + laneFit + compositionBonus;
+  const weights = normalizedWeights();
+  const matchupScore = opponent
+    ? Math.max(10, Math.min(100, 50 + (matchupWinRate - 50) * 7 + (signal.directCounter ? 18 : 0) - (signal.counteredByOpponent ? 16 : 0)))
+    : 50;
+  const tierScore = tierStrength(champion, stat);
+  const proficiencyScore = state.favorites.includes(champion.id) ? 100 : 32;
+  const compScore = compositionStrength(champion, composition);
+  const weighted = matchupScore * weights.matchup
+    + tierScore * weights.tier
+    + proficiencyScore * weights.proficiency
+    + compScore * weights.composition;
+  const laneFit = laneIds[lane]?.has(champion.id) ? 3 : -8;
+  return weighted + laneFit + hashScore(champion.id + contextKey) * 0.4;
+}
+
+function rolePlaybook(champion, enemy, lane, index) {
+  const role = champion.roles[0];
+  const playbooks = {
+    坦克: {
+      window: `先用护盾或减伤接住${enemy.displayTitle}的第一轮技能，再用控制衔接打野；不必追求每次换血都赚。`,
+      risk: `伤害不足时很难独立完成击杀，若队友没有跟进，过早开团会把自己留在敌方火力中。`
+    },
+    战士: {
+      window: `利用短位移或强化普攻完成一轮短换血，看到${enemy.displayTitle}核心技能落空后再延长战斗。`,
+      risk: `连续两次主动换血失败会丢失兵线主导权，需要避免为了补最后一个兵进入对手强攻范围。`
+    },
+    法师: {
+      window: `把技能同时用于消耗和推线，在${enemy.displayTitle}补远程兵时出手，随后向河道一侧移动建立先到权。`,
+      risk: `法力和关键控制同时进入冷却时最脆弱，兵线未处理完前不要无视敌方打野位置持续压塔。`
+    },
+    刺客: {
+      window: `用低成本技能试探反应，等${enemy.displayTitle}交掉保护或控制后，再用第二轮技能完成爆发。`,
+      risk: `若第一轮爆发未形成血量差，继续强追会放大容错问题；六级前更应重视补刀和游走角度。`
+    },
+    射手: {
+      window: `保持极限射程反复触发消耗，在${enemy.displayTitle}向前补刀时多打一发普攻，逐步制造回城差。`,
+      risk: `没有位移或闪现时不要为了压一刀越过安全线，敌方控制命中一次就可能抵消此前全部优势。`
+    },
+    辅助: {
+      window: `观察${enemy.displayTitle}与兵线的站位夹角，控制命中后只打关键一轮，随后回到保护距离。`,
+      risk: `游走前必须让队友知道兵线状态；无视下路回推线离开，会让推荐英雄的控制优势变成亏损。`
+    }
+  };
+  return playbooks[role] ?? playbooks.战士;
 }
 
 function matchupReason(champion, enemy, lane, rank, index) {
@@ -215,18 +282,24 @@ function matchupReason(champion, enemy, lane, rank, index) {
     射手: `${champion.displayTitle}依靠射程与持续输出建立压制，但必须控制与${enemy.displayTitle}的接战距离`,
     辅助: `${champion.displayTitle}能以控制和保护改变该位置的换血结构`
   };
-  const details = [
-    `前期先观察对手核心技能，确认其进入冷却后再交换血量。`,
-    `推荐围绕兵线回推窗口行动，避免在敌方兵线较多时强行追击。`,
-    `中期优势来自更快的支援与资源团到场，而不是持续留在线上单挑。`,
-    `若前两波处理失误，应优先保血量和经验，等待装备节点再接战。`
-  ];
   const counterText = signal.directCounter
-    ? `当前数据明确将${champion.displayTitle}列为${enemy.displayTitle}的劣势对手，因此克制权重显著提高。`
+    ? `已有克制记录显示，${champion.displayTitle}能稳定放大${enemy.displayTitle}的对线弱点。`
     : signal.counteredByOpponent
-      ? `${enemy.displayTitle}对该英雄存在反制记录，因此即使通用强度较高也会下调排序。`
-      : "";
-  return `${openings[role] ?? `${champion.displayTitle}在该对位中具备可执行的反制手段`}。${counterText}${favorite ? "该英雄已在你的擅长英雄中，熟练度会小幅提高推荐顺序。" : ""}${details[index % details.length]}${rank}`;
+      ? `${enemy.displayTitle}对该英雄存在反制记录，当前入选主要依靠阵容或熟练度价值。`
+      : `${champion.displayTitle}与${enemy.displayTitle}没有明确单向克制记录，排序主要来自估算对位率与执行难度。`;
+  const playbook = rolePlaybook(champion, enemy, lane, index);
+  const rankNotes = [
+    `${rank}；这个选择更强调少犯错和稳定获得线权。`,
+    `${rank}；建议把优势转化为河道视野和第一轮资源团先到。`,
+    `${rank}；如果对手频繁压线，可把击杀机会交给打野联动。`,
+    `${rank}；不需要证明英雄克制，先保证回城节奏和装备节点。`
+  ];
+  return `<div class="reason-sections">
+    <div class="reason-block highlight"><b>核心判断</b><span>${openings[role] ?? `${champion.displayTitle}具备可执行的反制手段`}。${counterText}</span></div>
+    <div class="reason-block"><b>对线窗口</b><span>${playbook.window}</span></div>
+    <div class="reason-block risk"><b>风险警报</b><span>${playbook.risk}</span></div>
+    <div class="reason-block"><b>${favorite ? "熟练度加成" : "段位观察"}</b><span>${favorite ? `你已将${champion.displayTitle}加入擅长英雄，当前熟练度权重会明显影响排序。` : rankNotes[index % rankNotes.length]}</span></div>
+  </div>`;
 }
 
 function makeRecommendations(candidates, lane, contextKey, composition = null, opponent = null) {
@@ -240,7 +313,7 @@ function makeRecommendations(candidates, lane, contextKey, composition = null, o
     .slice(0, 4);
 }
 
-function runMatchup() {
+function runMatchup({ saveHistory = true } = {}) {
   const enemy = byId(state.matchupEnemy);
   if (!enemy) {
     $("#enemyPicker").focus();
@@ -270,7 +343,6 @@ function runMatchup() {
   }).join("");
   $("#matchupResult").innerHTML = `
     <header class="result-header">
-      <span class="eyebrow">${state.matchupLane.toUpperCase()} MATCHUP</span>
       <h2>应对${enemy.displayTitle}的推荐</h2>
       <p>${rankContext()}。推荐顺序以英雄克制关系和对位胜率为核心，Tier、热门程度及通用胜率仅作为次级参考。</p>
     </header>
@@ -280,8 +352,6 @@ function runMatchup() {
       ${strategyItem("资源节奏", `优先保证第一轮回城质量；有线权时协助河道视野，不为低收益单杀破坏兵线。`)}
       ${strategyItem("排序说明", `克制关系与对位胜率是主要排序依据；Tier、通用胜率和热门程度只用于相近对位结果之间的次级排序。`)}
     </div>`;
-  state.history.unshift({ type: "matchup", lane: state.matchupLane, enemyId: enemy.id, at: Date.now() });
-  state.history = state.history.slice(0, 12);
   persist(); renderMatchupInput();
 }
 
@@ -323,7 +393,7 @@ function recommendationCard({ champion, index, score, reason, matchupWinRate, ga
         <span><small>对局胜率</small><strong>${gameWinRate}</strong></span>
         <span><small>综合适配</small><strong>${score}</strong></span>
       </div>
-      <p>${reason}</p>
+      <div class="reason-copy">${reason}</div>
       <div class="rune-plan">
         <b>推荐符文</b>
         <span>${runes.primary}</span>
@@ -391,15 +461,31 @@ function draftReason(champion, opponent, composition, index) {
   if (opponent) fragments.push(`对线${opponent.displayTitle}时应围绕其关键技能空档行动`);
   if (state.favorites.includes(champion.id)) fragments.push("该英雄属于你的擅长英雄，推荐顺序获得加成");
   const executions = [
-    "适合跟随队友先手，在第一轮控制命中后补充伤害。",
-    "团战不要过早暴露位置，应保留技能处理敌方后续进场。",
-    "中期优先与打野同步移动，用人数和线权争夺资源。",
-    "阵容信息尚未完整，建议根据最后一手敌方英雄微调出装。"
+    "跟随第一轮先手进场，把关键技能留给被队友控制的目标，避免各自输出不同敌人。",
+    "团战开始前保持侧后方站位，等待敌方突进暴露后再决定反打或切后排。",
+    "中期与打野同步清理河道视野，利用线权先落位，而不是在资源刷新后才离开兵线。",
+    "最后一手敌方英雄尚未出现时保留防御装备选择，不要过早锁死纯输出路线。"
   ];
-  return `${fragments.join("；") || "该英雄能为当前阵容提供稳定的功能性"}。${executions[index]}`;
+  const threat = opponent
+    ? `敌方同位置是${opponent.displayTitle}，对线阶段要围绕其关键技能真空期建立主动。`
+    : "敌方同位置尚未揭晓，因此当前推荐更偏向盲选稳定性和阵容补缺。";
+  const identity = fragments.join("；") || "为当前阵容提供稳定的功能性";
+  const risk = champion.roles.includes("刺客")
+    ? "阵容若缺少先手，刺客很容易被迫正面进场，建议等待队友制造视野盲区。"
+    : champion.roles.includes("法师")
+      ? "需要防止己方整体过脆；没有前排时应降低压线深度并保留控制自保。"
+      : champion.roles.includes("坦克")
+        ? "坦度能提高容错，但若队友输出不足，开团前必须确认核心伤害位可跟进。"
+        : "不要只看纸面适配，装备落后时应优先完成阵容职责而非强行单挑。";
+  return `<div class="reason-sections">
+    <div class="reason-block highlight"><b>阵容价值</b><span>${champion.displayTitle}${identity}。</span></div>
+    <div class="reason-block"><b>对位与盲选</b><span>${threat}</span></div>
+    <div class="reason-block"><b>团战剧本</b><span>${executions[index]}</span></div>
+    <div class="reason-block risk"><b>风险警报</b><span>${risk}</span></div>
+  </div>`;
 }
 
-function runDraft() {
+function runDraft({ saveHistory = true } = {}) {
   const excluded = [...Object.values(state.ally), ...Object.values(state.enemy)];
   const composition = compositionState();
   const opponent = byId(state.enemy[state.targetLane]);
@@ -413,7 +499,6 @@ function runDraft() {
   const known = Object.values(state.ally).filter(Boolean).length + Object.values(state.enemy).filter(Boolean).length;
   $("#draftResult").innerHTML = `
     <header class="result-header">
-      <span class="eyebrow">${state.targetLane.toUpperCase()} DRAFT</span>
       <h2>${state.targetLane}补位推荐</h2>
       <p>已知阵容 ${known}/10。${opponent ? `敌方同位置为${opponent.displayTitle}。` : "敌方同位置未知，结果更侧重己方阵容缺口。"}${rankContext()}。</p>
     </header>
@@ -445,8 +530,6 @@ function runDraft() {
       ${strategyItem("对位重点", opponent ? `面对${opponent.displayTitle}，先识别其主要消耗或突进技能，避免在技能完整时强行争夺线权。` : "敌方同位置未知，选角应优先保证阵容结构完整，并保留通用对线能力。")}
       ${strategyItem("信息边界", "未知位置不会阻止分析，但每缺少一个敌方英雄，阵容克制判断的确定性都会下降。")}
     </div>`;
-  state.history.unshift({ type: "draft", lane: state.targetLane, at: Date.now() });
-  state.history = state.history.slice(0, 12);
   persist();
 }
 
@@ -474,9 +557,14 @@ function openPicker({ type, team = null, lane = "全部" }) {
 function renderPickerGrid() {
   const keyword = $("#championSearch").value.trim().toLowerCase();
   const lane = state.picker.lane;
-  const excluded = state.picker.type === "slot"
-    ? new Set([...Object.values(state.ally), ...Object.values(state.enemy)].filter(Boolean))
-    : new Set(state.favorites);
+  let excluded;
+  if (state.picker.type === "slot") {
+    excluded = new Set([...Object.values(state.ally), ...Object.values(state.enemy)].filter(Boolean));
+  } else if (state.picker.type === "favorite") {
+    excluded = new Set(state.favorites);
+  } else {
+    excluded = new Set();
+  }
   const filtered = state.champions
     .filter(champion => {
       const laneMatch = lane === "全部" || laneIds[lane]?.has(champion.id);
@@ -530,7 +618,34 @@ function bindEvents() {
     $(`#${state.mode}Mode`).classList.add("active");
   }));
   $("#rankSelect").addEventListener("change", event => {
-    state.rank = event.target.value; persist();
+    state.rank = event.target.value; persist(); refreshVisibleResults();
+  });
+  $("#togglePreferences").addEventListener("click", () => {
+    $("#weightModal").classList.add("open");
+    $("#weightModal").setAttribute("aria-hidden", "false");
+  });
+  ["matchup", "tier", "proficiency", "composition"].forEach(key => {
+    $(`#${key}Weight`).addEventListener("input", event => {
+      state.weights[key] = Number(event.target.value);
+      renderWeightControls();
+      persist();
+      refreshVisibleResults();
+    });
+  });
+  $("#resetWeights").addEventListener("click", () => {
+    state.weights = { matchup: 45, tier: 20, proficiency: 20, composition: 15 };
+    renderWeightControls();
+    persist();
+    refreshVisibleResults();
+  });
+  const closeWeightModal = () => {
+    $("#weightModal").classList.remove("open");
+    $("#weightModal").setAttribute("aria-hidden", "true");
+  };
+  $("#closeWeightModal").addEventListener("click", closeWeightModal);
+  $("#confirmWeights").addEventListener("click", closeWeightModal);
+  $("#weightModal").addEventListener("click", event => {
+    if (event.target === $("#weightModal")) closeWeightModal();
   });
   $("[data-picker='favorite']").addEventListener("click", () => openPicker({ type: "favorite", lane: "全部" }));
   $("#enemyPicker").addEventListener("click", () => openPicker({ type: "matchup", lane: state.matchupLane }));
@@ -553,7 +668,11 @@ function bindEvents() {
     if (event.target === $("#pickerModal")) closePicker();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closePicker();
+    if (event.key === "Escape") {
+      closePicker();
+      $("#weightModal").classList.remove("open");
+      $("#weightModal").setAttribute("aria-hidden", "true");
+    }
   });
   $("#resetAll").addEventListener("click", () => {
     localStorage.removeItem(STORAGE_KEY);

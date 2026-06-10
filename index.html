@@ -26,21 +26,34 @@
 
   <main class="page">
     <section class="settings-band">
-      <div class="setting-block">
-        <label for="rankSelect">当前段位</label>
-        <select id="rankSelect">
-          <option value="all">未设置 / 通用</option>
-          <option value="iron">黑铁</option><option value="bronze">青铜</option>
-          <option value="silver">白银</option><option value="gold">黄金</option>
-          <option value="platinum">铂金</option><option value="emerald">翡翠</option>
-          <option value="diamond">钻石</option><option value="master">大师</option>
-          <option value="grandmaster">宗师</option><option value="challenger">王者</option>
-        </select>
+      <div class="config-intro">
+        <strong>个性化推荐</strong>
       </div>
-      <div class="setting-block favorites-block">
-        <div class="setting-heading"><label>擅长英雄</label><span>会影响推荐顺序</span></div>
-        <div class="favorites" id="favorites"></div>
-        <button class="add-favorite" data-picker="favorite">＋ 添加英雄</button>
+      <div class="config-controls">
+        <div class="setting-block rank-block">
+          <div class="config-label"><i>01</i><span><b>当前段位</b></span></div>
+          <select id="rankSelect" aria-label="当前段位">
+            <option value="all">未设置 / 通用</option>
+            <option value="iron">黑铁</option><option value="bronze">青铜</option>
+            <option value="silver">白银</option><option value="gold">黄金</option>
+            <option value="platinum">铂金</option><option value="emerald">翡翠</option>
+            <option value="diamond">钻石</option><option value="master">大师</option>
+            <option value="grandmaster">宗师</option><option value="challenger">王者</option>
+          </select>
+        </div>
+        <div class="setting-block favorites-block">
+          <div class="config-label"><i>02</i><span><b>擅长英雄</b></span></div>
+          <div class="favorite-row">
+            <div class="favorites" id="favorites"></div>
+            <button class="add-favorite" data-picker="favorite">＋ 添加</button>
+          </div>
+        </div>
+        <div class="setting-block preference-block">
+          <div class="config-label"><i>03</i><span><b>推荐策略</b></span></div>
+          <button class="preference-toggle" id="togglePreferences">
+            <span id="weightSummary">对位优先</span><strong>调整比重</strong>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -53,7 +66,7 @@
       <div class="work-grid">
         <section class="input-panel">
           <header class="section-head">
-            <div><span class="eyebrow">MATCHUP</span><h1>选择敌方对位英雄</h1></div>
+            <div><h1>选择敌方对位英雄</h1></div>
             <button class="text-btn" id="clearMatchup">清空</button>
           </header>
           <div class="field-label">你的分路</div>
@@ -64,10 +77,6 @@
             <span><strong>选择敌方英雄</strong><small>将按当前分路筛选</small></span>
           </button>
           <button class="primary-btn full" id="runMatchup">生成对位推荐</button>
-          <div class="recent-wrap">
-            <div class="field-label">最近分析</div>
-            <div class="recent-list" id="matchupHistory"></div>
-          </div>
         </section>
         <section class="result-panel" id="matchupResult">
           <div class="empty-result">
@@ -83,7 +92,7 @@
       <div class="draft-layout">
         <section class="draft-panel">
           <header class="section-head">
-            <div><span class="eyebrow">DRAFT</span><h1>录入当前已知阵容</h1></div>
+            <div><h1>录入当前已知阵容</h1></div>
             <button class="text-btn" id="clearDraft">清空阵容</button>
           </header>
           <div class="target-wrap">
@@ -135,6 +144,44 @@
         <div>
           <button class="secondary-btn" id="cancelPicker">取消</button>
           <button class="primary-btn" id="confirmPicker" disabled>确认选择</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="weightModal" aria-hidden="true">
+    <section class="weight-modal" role="dialog" aria-modal="true" aria-labelledby="weightModalTitle">
+      <header>
+        <div><h2 id="weightModalTitle">调整推荐比重</h2></div>
+        <button class="icon-btn" id="closeWeightModal" aria-label="关闭">×</button>
+      </header>
+      <div class="weight-list">
+        <label class="weight-control">
+          <span><b>对位克制</b><output id="matchupWeightValue">45%</output></span>
+          <small>英雄克制关系、对位胜率和同路交战表现</small>
+          <input type="range" id="matchupWeight" min="0" max="100" step="5" value="45">
+        </label>
+        <label class="weight-control">
+          <span><b>英雄梯度</b><output id="tierWeightValue">20%</output></span>
+          <small>当前版本 Tier、通用胜率与热门程度</small>
+          <input type="range" id="tierWeight" min="0" max="100" step="5" value="20">
+        </label>
+        <label class="weight-control">
+          <span><b>个人熟练度</b><output id="proficiencyWeightValue">20%</output></span>
+          <small>你添加到擅长英雄库中的英雄</small>
+          <input type="range" id="proficiencyWeight" min="0" max="100" step="5" value="20">
+        </label>
+        <label class="weight-control">
+          <span><b>阵容适配</b><output id="compositionWeightValue">15%</output></span>
+          <small>伤害结构、前排、控制与开团能力</small>
+          <input type="range" id="compositionWeight" min="0" max="100" step="5" value="15">
+        </label>
+      </div>
+      <footer>
+        <span id="weightProfile">当前：对位优先</span>
+        <div>
+          <button class="secondary-btn" id="resetWeights">恢复默认</button>
+          <button class="primary-btn" id="confirmWeights">完成</button>
         </div>
       </footer>
     </section>
