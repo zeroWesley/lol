@@ -1,0 +1,2375 @@
+{
+  "source": "Riot Games Data Dragon",
+  "locale": "zh_CN",
+  "version": "16.12.1",
+  "fetchedAt": "2026-06-10T08:00:01.616Z",
+  "count": 172,
+  "champions": [
+    {
+      "id": "Annie",
+      "key": 1,
+      "displayName": "安妮",
+      "displayTitle": "黑暗之女",
+      "fullName": "黑暗之女 安妮",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Annie.png",
+      "iconFile": "Annie.png"
+    },
+    {
+      "id": "Olaf",
+      "key": 2,
+      "displayName": "奥拉夫",
+      "displayTitle": "狂战士",
+      "fullName": "狂战士 奥拉夫",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Olaf.png",
+      "iconFile": "Olaf.png"
+    },
+    {
+      "id": "Galio",
+      "key": 3,
+      "displayName": "加里奥",
+      "displayTitle": "正义巨像",
+      "fullName": "正义巨像 加里奥",
+      "roles": [
+        "坦克",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Galio.png",
+      "iconFile": "Galio.png"
+    },
+    {
+      "id": "TwistedFate",
+      "key": 4,
+      "displayName": "崔斯特",
+      "displayTitle": "卡牌大师",
+      "fullName": "卡牌大师 崔斯特",
+      "roles": [
+        "法师",
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/TwistedFate.png",
+      "iconFile": "TwistedFate.png"
+    },
+    {
+      "id": "XinZhao",
+      "key": 5,
+      "displayName": "赵信",
+      "displayTitle": "德邦总管",
+      "fullName": "德邦总管 赵信",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/XinZhao.png",
+      "iconFile": "XinZhao.png"
+    },
+    {
+      "id": "Urgot",
+      "key": 6,
+      "displayName": "厄加特",
+      "displayTitle": "无畏战车",
+      "fullName": "无畏战车 厄加特",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Urgot.png",
+      "iconFile": "Urgot.png"
+    },
+    {
+      "id": "Leblanc",
+      "key": 7,
+      "displayName": "乐芙兰",
+      "displayTitle": "诡术妖姬",
+      "fullName": "诡术妖姬 乐芙兰",
+      "roles": [
+        "刺客",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Leblanc.png",
+      "iconFile": "Leblanc.png"
+    },
+    {
+      "id": "Vladimir",
+      "key": 8,
+      "displayName": "弗拉基米尔",
+      "displayTitle": "猩红收割者",
+      "fullName": "猩红收割者 弗拉基米尔",
+      "roles": [
+        "法师",
+        "战士"
+      ],
+      "resource": "猩红冲刺",
+      "iconPath": "assets/champion-icons/Vladimir.png",
+      "iconFile": "Vladimir.png"
+    },
+    {
+      "id": "Fiddlesticks",
+      "key": 9,
+      "displayName": "费德提克",
+      "displayTitle": "远古恐惧",
+      "fullName": "远古恐惧 费德提克",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Fiddlesticks.png",
+      "iconFile": "Fiddlesticks.png"
+    },
+    {
+      "id": "Kayle",
+      "key": 10,
+      "displayName": "凯尔",
+      "displayTitle": "正义天使",
+      "fullName": "正义天使 凯尔",
+      "roles": [
+        "法师",
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Kayle.png",
+      "iconFile": "Kayle.png"
+    },
+    {
+      "id": "MasterYi",
+      "key": 11,
+      "displayName": "易",
+      "displayTitle": "无极剑圣",
+      "fullName": "无极剑圣 易",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/MasterYi.png",
+      "iconFile": "MasterYi.png"
+    },
+    {
+      "id": "Alistar",
+      "key": 12,
+      "displayName": "阿利斯塔",
+      "displayTitle": "牛头酋长",
+      "fullName": "牛头酋长 阿利斯塔",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Alistar.png",
+      "iconFile": "Alistar.png"
+    },
+    {
+      "id": "Ryze",
+      "key": 13,
+      "displayName": "瑞兹",
+      "displayTitle": "符文法师",
+      "fullName": "符文法师 瑞兹",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ryze.png",
+      "iconFile": "Ryze.png"
+    },
+    {
+      "id": "Sion",
+      "key": 14,
+      "displayName": "赛恩",
+      "displayTitle": "亡灵战神",
+      "fullName": "亡灵战神 赛恩",
+      "roles": [
+        "坦克",
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Sion.png",
+      "iconFile": "Sion.png"
+    },
+    {
+      "id": "Sivir",
+      "key": 15,
+      "displayName": "希维尔",
+      "displayTitle": "战争女神",
+      "fullName": "战争女神 希维尔",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Sivir.png",
+      "iconFile": "Sivir.png"
+    },
+    {
+      "id": "Soraka",
+      "key": 16,
+      "displayName": "索拉卡",
+      "displayTitle": "众星之子",
+      "fullName": "众星之子 索拉卡",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Soraka.png",
+      "iconFile": "Soraka.png"
+    },
+    {
+      "id": "Teemo",
+      "key": 17,
+      "displayName": "提莫",
+      "displayTitle": "迅捷斥候",
+      "fullName": "迅捷斥候 提莫",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Teemo.png",
+      "iconFile": "Teemo.png"
+    },
+    {
+      "id": "Tristana",
+      "key": 18,
+      "displayName": "崔丝塔娜",
+      "displayTitle": "麦林炮手",
+      "fullName": "麦林炮手 崔丝塔娜",
+      "roles": [
+        "射手",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Tristana.png",
+      "iconFile": "Tristana.png"
+    },
+    {
+      "id": "Warwick",
+      "key": 19,
+      "displayName": "沃里克",
+      "displayTitle": "祖安怒兽",
+      "fullName": "祖安怒兽 沃里克",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Warwick.png",
+      "iconFile": "Warwick.png"
+    },
+    {
+      "id": "Nunu",
+      "key": 20,
+      "displayName": "努努和威朗普",
+      "displayTitle": "雪原双子",
+      "fullName": "雪原双子 努努和威朗普",
+      "roles": [
+        "坦克",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Nunu.png",
+      "iconFile": "Nunu.png"
+    },
+    {
+      "id": "MissFortune",
+      "key": 21,
+      "displayName": "厄运小姐",
+      "displayTitle": "赏金猎人",
+      "fullName": "赏金猎人 厄运小姐",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/MissFortune.png",
+      "iconFile": "MissFortune.png"
+    },
+    {
+      "id": "Ashe",
+      "key": 22,
+      "displayName": "艾希",
+      "displayTitle": "寒冰射手",
+      "fullName": "寒冰射手 艾希",
+      "roles": [
+        "射手",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ashe.png",
+      "iconFile": "Ashe.png"
+    },
+    {
+      "id": "Tryndamere",
+      "key": 23,
+      "displayName": "泰达米尔",
+      "displayTitle": "蛮族之王",
+      "fullName": "蛮族之王 泰达米尔",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "怒气",
+      "iconPath": "assets/champion-icons/Tryndamere.png",
+      "iconFile": "Tryndamere.png"
+    },
+    {
+      "id": "Jax",
+      "key": 24,
+      "displayName": "贾克斯",
+      "displayTitle": "武器大师",
+      "fullName": "武器大师 贾克斯",
+      "roles": [
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Jax.png",
+      "iconFile": "Jax.png"
+    },
+    {
+      "id": "Morgana",
+      "key": 25,
+      "displayName": "莫甘娜",
+      "displayTitle": "堕落天使",
+      "fullName": "堕落天使 莫甘娜",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Morgana.png",
+      "iconFile": "Morgana.png"
+    },
+    {
+      "id": "Zilean",
+      "key": 26,
+      "displayName": "基兰",
+      "displayTitle": "时光守护者",
+      "fullName": "时光守护者 基兰",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Zilean.png",
+      "iconFile": "Zilean.png"
+    },
+    {
+      "id": "Singed",
+      "key": 27,
+      "displayName": "辛吉德",
+      "displayTitle": "炼金术士",
+      "fullName": "炼金术士 辛吉德",
+      "roles": [
+        "坦克",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Singed.png",
+      "iconFile": "Singed.png"
+    },
+    {
+      "id": "Evelynn",
+      "key": 28,
+      "displayName": "伊芙琳",
+      "displayTitle": "痛苦之拥",
+      "fullName": "痛苦之拥 伊芙琳",
+      "roles": [
+        "刺客",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Evelynn.png",
+      "iconFile": "Evelynn.png"
+    },
+    {
+      "id": "Twitch",
+      "key": 29,
+      "displayName": "图奇",
+      "displayTitle": "瘟疫之源",
+      "fullName": "瘟疫之源 图奇",
+      "roles": [
+        "射手",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Twitch.png",
+      "iconFile": "Twitch.png"
+    },
+    {
+      "id": "Karthus",
+      "key": 30,
+      "displayName": "卡尔萨斯",
+      "displayTitle": "死亡颂唱者",
+      "fullName": "死亡颂唱者 卡尔萨斯",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Karthus.png",
+      "iconFile": "Karthus.png"
+    },
+    {
+      "id": "Chogath",
+      "key": 31,
+      "displayName": "科加斯",
+      "displayTitle": "虚空恐惧",
+      "fullName": "虚空恐惧 科加斯",
+      "roles": [
+        "坦克",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Chogath.png",
+      "iconFile": "Chogath.png"
+    },
+    {
+      "id": "Amumu",
+      "key": 32,
+      "displayName": "阿木木",
+      "displayTitle": "殇之木乃伊",
+      "fullName": "殇之木乃伊 阿木木",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Amumu.png",
+      "iconFile": "Amumu.png"
+    },
+    {
+      "id": "Rammus",
+      "key": 33,
+      "displayName": "拉莫斯",
+      "displayTitle": "披甲龙龟",
+      "fullName": "披甲龙龟 拉莫斯",
+      "roles": [
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Rammus.png",
+      "iconFile": "Rammus.png"
+    },
+    {
+      "id": "Anivia",
+      "key": 34,
+      "displayName": "艾尼维亚",
+      "displayTitle": "冰晶凤凰",
+      "fullName": "冰晶凤凰 艾尼维亚",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Anivia.png",
+      "iconFile": "Anivia.png"
+    },
+    {
+      "id": "Shaco",
+      "key": 35,
+      "displayName": "萨科",
+      "displayTitle": "恶魔小丑",
+      "fullName": "恶魔小丑 萨科",
+      "roles": [
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Shaco.png",
+      "iconFile": "Shaco.png"
+    },
+    {
+      "id": "DrMundo",
+      "key": 36,
+      "displayName": "蒙多医生",
+      "displayTitle": "祖安狂人",
+      "fullName": "祖安狂人 蒙多医生",
+      "roles": [
+        "坦克",
+        "战士"
+      ],
+      "resource": "无",
+      "iconPath": "assets/champion-icons/DrMundo.png",
+      "iconFile": "DrMundo.png"
+    },
+    {
+      "id": "Sona",
+      "key": 37,
+      "displayName": "娑娜",
+      "displayTitle": "琴瑟仙女",
+      "fullName": "琴瑟仙女 娑娜",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Sona.png",
+      "iconFile": "Sona.png"
+    },
+    {
+      "id": "Kassadin",
+      "key": 38,
+      "displayName": "卡萨丁",
+      "displayTitle": "虚空行者",
+      "fullName": "虚空行者 卡萨丁",
+      "roles": [
+        "刺客",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Kassadin.png",
+      "iconFile": "Kassadin.png"
+    },
+    {
+      "id": "Irelia",
+      "key": 39,
+      "displayName": "艾瑞莉娅",
+      "displayTitle": "刀锋舞者",
+      "fullName": "刀锋舞者 艾瑞莉娅",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Irelia.png",
+      "iconFile": "Irelia.png"
+    },
+    {
+      "id": "Janna",
+      "key": 40,
+      "displayName": "迦娜",
+      "displayTitle": "风暴之怒",
+      "fullName": "风暴之怒 迦娜",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Janna.png",
+      "iconFile": "Janna.png"
+    },
+    {
+      "id": "Gangplank",
+      "key": 41,
+      "displayName": "普朗克",
+      "displayTitle": "海洋之灾",
+      "fullName": "海洋之灾 普朗克",
+      "roles": [
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Gangplank.png",
+      "iconFile": "Gangplank.png"
+    },
+    {
+      "id": "Corki",
+      "key": 42,
+      "displayName": "库奇",
+      "displayTitle": "英勇投弹手",
+      "fullName": "英勇投弹手 库奇",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Corki.png",
+      "iconFile": "Corki.png"
+    },
+    {
+      "id": "Karma",
+      "key": 43,
+      "displayName": "卡尔玛",
+      "displayTitle": "天启者",
+      "fullName": "天启者 卡尔玛",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Karma.png",
+      "iconFile": "Karma.png"
+    },
+    {
+      "id": "Taric",
+      "key": 44,
+      "displayName": "塔里克",
+      "displayTitle": "瓦洛兰之盾",
+      "fullName": "瓦洛兰之盾 塔里克",
+      "roles": [
+        "辅助",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Taric.png",
+      "iconFile": "Taric.png"
+    },
+    {
+      "id": "Veigar",
+      "key": 45,
+      "displayName": "维迦",
+      "displayTitle": "邪恶小法师",
+      "fullName": "邪恶小法师 维迦",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Veigar.png",
+      "iconFile": "Veigar.png"
+    },
+    {
+      "id": "Trundle",
+      "key": 48,
+      "displayName": "特朗德尔",
+      "displayTitle": "巨魔之王",
+      "fullName": "巨魔之王 特朗德尔",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Trundle.png",
+      "iconFile": "Trundle.png"
+    },
+    {
+      "id": "Swain",
+      "key": 50,
+      "displayName": "斯维因",
+      "displayTitle": "诺克萨斯统领",
+      "fullName": "诺克萨斯统领 斯维因",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Swain.png",
+      "iconFile": "Swain.png"
+    },
+    {
+      "id": "Caitlyn",
+      "key": 51,
+      "displayName": "凯特琳",
+      "displayTitle": "皮城女警",
+      "fullName": "皮城女警 凯特琳",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Caitlyn.png",
+      "iconFile": "Caitlyn.png"
+    },
+    {
+      "id": "Blitzcrank",
+      "key": 53,
+      "displayName": "布里茨",
+      "displayTitle": "蒸汽机器人",
+      "fullName": "蒸汽机器人 布里茨",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Blitzcrank.png",
+      "iconFile": "Blitzcrank.png"
+    },
+    {
+      "id": "Malphite",
+      "key": 54,
+      "displayName": "墨菲特",
+      "displayTitle": "熔岩巨兽",
+      "fullName": "熔岩巨兽 墨菲特",
+      "roles": [
+        "坦克",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Malphite.png",
+      "iconFile": "Malphite.png"
+    },
+    {
+      "id": "Katarina",
+      "key": 55,
+      "displayName": "卡特琳娜",
+      "displayTitle": "不祥之刃",
+      "fullName": "不祥之刃 卡特琳娜",
+      "roles": [
+        "刺客",
+        "法师"
+      ],
+      "resource": "无",
+      "iconPath": "assets/champion-icons/Katarina.png",
+      "iconFile": "Katarina.png"
+    },
+    {
+      "id": "Nocturne",
+      "key": 56,
+      "displayName": "魔腾",
+      "displayTitle": "永恒梦魇",
+      "fullName": "永恒梦魇 魔腾",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Nocturne.png",
+      "iconFile": "Nocturne.png"
+    },
+    {
+      "id": "Maokai",
+      "key": 57,
+      "displayName": "茂凯",
+      "displayTitle": "扭曲树精",
+      "fullName": "扭曲树精 茂凯",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Maokai.png",
+      "iconFile": "Maokai.png"
+    },
+    {
+      "id": "Renekton",
+      "key": 58,
+      "displayName": "雷克顿",
+      "displayTitle": "荒漠屠夫",
+      "fullName": "荒漠屠夫 雷克顿",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "怒气",
+      "iconPath": "assets/champion-icons/Renekton.png",
+      "iconFile": "Renekton.png"
+    },
+    {
+      "id": "JarvanIV",
+      "key": 59,
+      "displayName": "嘉文四世",
+      "displayTitle": "德玛西亚皇子",
+      "fullName": "德玛西亚皇子 嘉文四世",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/JarvanIV.png",
+      "iconFile": "JarvanIV.png"
+    },
+    {
+      "id": "Elise",
+      "key": 60,
+      "displayName": "伊莉丝",
+      "displayTitle": "蜘蛛女皇",
+      "fullName": "蜘蛛女皇 伊莉丝",
+      "roles": [
+        "刺客",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Elise.png",
+      "iconFile": "Elise.png"
+    },
+    {
+      "id": "Orianna",
+      "key": 61,
+      "displayName": "奥莉安娜",
+      "displayTitle": "发条魔灵",
+      "fullName": "发条魔灵 奥莉安娜",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Orianna.png",
+      "iconFile": "Orianna.png"
+    },
+    {
+      "id": "MonkeyKing",
+      "key": 62,
+      "displayName": "孙悟空",
+      "displayTitle": "齐天大圣",
+      "fullName": "齐天大圣 孙悟空",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/MonkeyKing.png",
+      "iconFile": "MonkeyKing.png"
+    },
+    {
+      "id": "Brand",
+      "key": 63,
+      "displayName": "布兰德",
+      "displayTitle": "复仇焰魂",
+      "fullName": "复仇焰魂 布兰德",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Brand.png",
+      "iconFile": "Brand.png"
+    },
+    {
+      "id": "LeeSin",
+      "key": 64,
+      "displayName": "李青",
+      "displayTitle": "盲僧",
+      "fullName": "盲僧 李青",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "能量",
+      "iconPath": "assets/champion-icons/LeeSin.png",
+      "iconFile": "LeeSin.png"
+    },
+    {
+      "id": "Vayne",
+      "key": 67,
+      "displayName": "薇恩",
+      "displayTitle": "暗夜猎手",
+      "fullName": "暗夜猎手 薇恩",
+      "roles": [
+        "射手",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Vayne.png",
+      "iconFile": "Vayne.png"
+    },
+    {
+      "id": "Rumble",
+      "key": 68,
+      "displayName": "兰博",
+      "displayTitle": "机械公敌",
+      "fullName": "机械公敌 兰博",
+      "roles": [
+        "战士",
+        "法师"
+      ],
+      "resource": "热量",
+      "iconPath": "assets/champion-icons/Rumble.png",
+      "iconFile": "Rumble.png"
+    },
+    {
+      "id": "Cassiopeia",
+      "key": 69,
+      "displayName": "卡西奥佩娅",
+      "displayTitle": "魔蛇之拥",
+      "fullName": "魔蛇之拥 卡西奥佩娅",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Cassiopeia.png",
+      "iconFile": "Cassiopeia.png"
+    },
+    {
+      "id": "Skarner",
+      "key": 72,
+      "displayName": "斯卡纳",
+      "displayTitle": "上古领主",
+      "fullName": "上古领主 斯卡纳",
+      "roles": [
+        "坦克",
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Skarner.png",
+      "iconFile": "Skarner.png"
+    },
+    {
+      "id": "Heimerdinger",
+      "key": 74,
+      "displayName": "黑默丁格",
+      "displayTitle": "大发明家",
+      "fullName": "大发明家 黑默丁格",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Heimerdinger.png",
+      "iconFile": "Heimerdinger.png"
+    },
+    {
+      "id": "Nasus",
+      "key": 75,
+      "displayName": "内瑟斯",
+      "displayTitle": "沙漠死神",
+      "fullName": "沙漠死神 内瑟斯",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Nasus.png",
+      "iconFile": "Nasus.png"
+    },
+    {
+      "id": "Nidalee",
+      "key": 76,
+      "displayName": "奈德丽",
+      "displayTitle": "狂野女猎手",
+      "fullName": "狂野女猎手 奈德丽",
+      "roles": [
+        "刺客",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Nidalee.png",
+      "iconFile": "Nidalee.png"
+    },
+    {
+      "id": "Udyr",
+      "key": 77,
+      "displayName": "乌迪尔",
+      "displayTitle": "兽灵行者",
+      "fullName": "兽灵行者 乌迪尔",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Udyr.png",
+      "iconFile": "Udyr.png"
+    },
+    {
+      "id": "Poppy",
+      "key": 78,
+      "displayName": "波比",
+      "displayTitle": "圣锤之毅",
+      "fullName": "圣锤之毅 波比",
+      "roles": [
+        "坦克",
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Poppy.png",
+      "iconFile": "Poppy.png"
+    },
+    {
+      "id": "Gragas",
+      "key": 79,
+      "displayName": "古拉加斯",
+      "displayTitle": "酒桶",
+      "fullName": "酒桶 古拉加斯",
+      "roles": [
+        "战士",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Gragas.png",
+      "iconFile": "Gragas.png"
+    },
+    {
+      "id": "Pantheon",
+      "key": 80,
+      "displayName": "潘森",
+      "displayTitle": "不屈之枪",
+      "fullName": "不屈之枪 潘森",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Pantheon.png",
+      "iconFile": "Pantheon.png"
+    },
+    {
+      "id": "Ezreal",
+      "key": 81,
+      "displayName": "伊泽瑞尔",
+      "displayTitle": "探险家",
+      "fullName": "探险家 伊泽瑞尔",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ezreal.png",
+      "iconFile": "Ezreal.png"
+    },
+    {
+      "id": "Mordekaiser",
+      "key": 82,
+      "displayName": "莫德凯撒",
+      "displayTitle": "铁铠冥魂",
+      "fullName": "铁铠冥魂 莫德凯撒",
+      "roles": [
+        "战士",
+        "法师"
+      ],
+      "resource": "护盾",
+      "iconPath": "assets/champion-icons/Mordekaiser.png",
+      "iconFile": "Mordekaiser.png"
+    },
+    {
+      "id": "Yorick",
+      "key": 83,
+      "displayName": "约里克",
+      "displayTitle": "牧魂人",
+      "fullName": "牧魂人 约里克",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Yorick.png",
+      "iconFile": "Yorick.png"
+    },
+    {
+      "id": "Akali",
+      "key": 84,
+      "displayName": "阿卡丽",
+      "displayTitle": "离群之刺",
+      "fullName": "离群之刺 阿卡丽",
+      "roles": [
+        "刺客"
+      ],
+      "resource": "能量",
+      "iconPath": "assets/champion-icons/Akali.png",
+      "iconFile": "Akali.png"
+    },
+    {
+      "id": "Kennen",
+      "key": 85,
+      "displayName": "凯南",
+      "displayTitle": "狂暴之心",
+      "fullName": "狂暴之心 凯南",
+      "roles": [
+        "法师"
+      ],
+      "resource": "能量",
+      "iconPath": "assets/champion-icons/Kennen.png",
+      "iconFile": "Kennen.png"
+    },
+    {
+      "id": "Garen",
+      "key": 86,
+      "displayName": "盖伦",
+      "displayTitle": "德玛西亚之力",
+      "fullName": "德玛西亚之力 盖伦",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "无",
+      "iconPath": "assets/champion-icons/Garen.png",
+      "iconFile": "Garen.png"
+    },
+    {
+      "id": "Leona",
+      "key": 89,
+      "displayName": "蕾欧娜",
+      "displayTitle": "曙光女神",
+      "fullName": "曙光女神 蕾欧娜",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Leona.png",
+      "iconFile": "Leona.png"
+    },
+    {
+      "id": "Malzahar",
+      "key": 90,
+      "displayName": "玛尔扎哈",
+      "displayTitle": "虚空先知",
+      "fullName": "虚空先知 玛尔扎哈",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Malzahar.png",
+      "iconFile": "Malzahar.png"
+    },
+    {
+      "id": "Talon",
+      "key": 91,
+      "displayName": "泰隆",
+      "displayTitle": "刀锋之影",
+      "fullName": "刀锋之影 泰隆",
+      "roles": [
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Talon.png",
+      "iconFile": "Talon.png"
+    },
+    {
+      "id": "Riven",
+      "key": 92,
+      "displayName": "锐雯",
+      "displayTitle": "放逐之刃",
+      "fullName": "放逐之刃 锐雯",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "无",
+      "iconPath": "assets/champion-icons/Riven.png",
+      "iconFile": "Riven.png"
+    },
+    {
+      "id": "KogMaw",
+      "key": 96,
+      "displayName": "克格莫",
+      "displayTitle": "深渊巨口",
+      "fullName": "深渊巨口 克格莫",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/KogMaw.png",
+      "iconFile": "KogMaw.png"
+    },
+    {
+      "id": "Shen",
+      "key": 98,
+      "displayName": "慎",
+      "displayTitle": "暮光之眼",
+      "fullName": "暮光之眼 慎",
+      "roles": [
+        "坦克"
+      ],
+      "resource": "能量",
+      "iconPath": "assets/champion-icons/Shen.png",
+      "iconFile": "Shen.png"
+    },
+    {
+      "id": "Lux",
+      "key": 99,
+      "displayName": "拉克丝",
+      "displayTitle": "光辉女郎",
+      "fullName": "光辉女郎 拉克丝",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Lux.png",
+      "iconFile": "Lux.png"
+    },
+    {
+      "id": "Xerath",
+      "key": 101,
+      "displayName": "泽拉斯",
+      "displayTitle": "远古巫灵",
+      "fullName": "远古巫灵 泽拉斯",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Xerath.png",
+      "iconFile": "Xerath.png"
+    },
+    {
+      "id": "Shyvana",
+      "key": 102,
+      "displayName": "希瓦娜",
+      "displayTitle": "龙血武姬",
+      "fullName": "龙血武姬 希瓦娜",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "怒气",
+      "iconPath": "assets/champion-icons/Shyvana.png",
+      "iconFile": "Shyvana.png"
+    },
+    {
+      "id": "Ahri",
+      "key": 103,
+      "displayName": "阿狸",
+      "displayTitle": "九尾妖狐",
+      "fullName": "九尾妖狐 阿狸",
+      "roles": [
+        "法师",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ahri.png",
+      "iconFile": "Ahri.png"
+    },
+    {
+      "id": "Graves",
+      "key": 104,
+      "displayName": "格雷福斯",
+      "displayTitle": "法外狂徒",
+      "fullName": "法外狂徒 格雷福斯",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Graves.png",
+      "iconFile": "Graves.png"
+    },
+    {
+      "id": "Fizz",
+      "key": 105,
+      "displayName": "菲兹",
+      "displayTitle": "潮汐海灵",
+      "fullName": "潮汐海灵 菲兹",
+      "roles": [
+        "刺客",
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Fizz.png",
+      "iconFile": "Fizz.png"
+    },
+    {
+      "id": "Volibear",
+      "key": 106,
+      "displayName": "沃利贝尔",
+      "displayTitle": "不灭狂雷",
+      "fullName": "不灭狂雷 沃利贝尔",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Volibear.png",
+      "iconFile": "Volibear.png"
+    },
+    {
+      "id": "Rengar",
+      "key": 107,
+      "displayName": "雷恩加尔",
+      "displayTitle": "傲之追猎者",
+      "fullName": "傲之追猎者 雷恩加尔",
+      "roles": [
+        "刺客",
+        "战士"
+      ],
+      "resource": "残暴",
+      "iconPath": "assets/champion-icons/Rengar.png",
+      "iconFile": "Rengar.png"
+    },
+    {
+      "id": "Varus",
+      "key": 110,
+      "displayName": "韦鲁斯",
+      "displayTitle": "惩戒之箭",
+      "fullName": "惩戒之箭 韦鲁斯",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Varus.png",
+      "iconFile": "Varus.png"
+    },
+    {
+      "id": "Nautilus",
+      "key": 111,
+      "displayName": "诺提勒斯",
+      "displayTitle": "深海泰坦",
+      "fullName": "深海泰坦 诺提勒斯",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Nautilus.png",
+      "iconFile": "Nautilus.png"
+    },
+    {
+      "id": "Viktor",
+      "key": 112,
+      "displayName": "维克托",
+      "displayTitle": "奥术先驱",
+      "fullName": "奥术先驱 维克托",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Viktor.png",
+      "iconFile": "Viktor.png"
+    },
+    {
+      "id": "Sejuani",
+      "key": 113,
+      "displayName": "瑟庄妮",
+      "displayTitle": "北地之怒",
+      "fullName": "北地之怒 瑟庄妮",
+      "roles": [
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Sejuani.png",
+      "iconFile": "Sejuani.png"
+    },
+    {
+      "id": "Fiora",
+      "key": 114,
+      "displayName": "菲奥娜",
+      "displayTitle": "无双剑姬",
+      "fullName": "无双剑姬 菲奥娜",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Fiora.png",
+      "iconFile": "Fiora.png"
+    },
+    {
+      "id": "Ziggs",
+      "key": 115,
+      "displayName": "吉格斯",
+      "displayTitle": "爆破鬼才",
+      "fullName": "爆破鬼才 吉格斯",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ziggs.png",
+      "iconFile": "Ziggs.png"
+    },
+    {
+      "id": "Lulu",
+      "key": 117,
+      "displayName": "璐璐",
+      "displayTitle": "仙灵女巫",
+      "fullName": "仙灵女巫 璐璐",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Lulu.png",
+      "iconFile": "Lulu.png"
+    },
+    {
+      "id": "Draven",
+      "key": 119,
+      "displayName": "德莱文",
+      "displayTitle": "荣耀行刑官",
+      "fullName": "荣耀行刑官 德莱文",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Draven.png",
+      "iconFile": "Draven.png"
+    },
+    {
+      "id": "Hecarim",
+      "key": 120,
+      "displayName": "赫卡里姆",
+      "displayTitle": "战争之影",
+      "fullName": "战争之影 赫卡里姆",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Hecarim.png",
+      "iconFile": "Hecarim.png"
+    },
+    {
+      "id": "Khazix",
+      "key": 121,
+      "displayName": "卡兹克",
+      "displayTitle": "虚空掠夺者",
+      "fullName": "虚空掠夺者 卡兹克",
+      "roles": [
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Khazix.png",
+      "iconFile": "Khazix.png"
+    },
+    {
+      "id": "Darius",
+      "key": 122,
+      "displayName": "德莱厄斯",
+      "displayTitle": "诺克萨斯之手",
+      "fullName": "诺克萨斯之手 德莱厄斯",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Darius.png",
+      "iconFile": "Darius.png"
+    },
+    {
+      "id": "Jayce",
+      "key": 126,
+      "displayName": "杰斯",
+      "displayTitle": "未来守护者",
+      "fullName": "未来守护者 杰斯",
+      "roles": [
+        "战士",
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Jayce.png",
+      "iconFile": "Jayce.png"
+    },
+    {
+      "id": "Lissandra",
+      "key": 127,
+      "displayName": "丽桑卓",
+      "displayTitle": "冰霜女巫",
+      "fullName": "冰霜女巫 丽桑卓",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Lissandra.png",
+      "iconFile": "Lissandra.png"
+    },
+    {
+      "id": "Diana",
+      "key": 131,
+      "displayName": "黛安娜",
+      "displayTitle": "皎月女神",
+      "fullName": "皎月女神 黛安娜",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Diana.png",
+      "iconFile": "Diana.png"
+    },
+    {
+      "id": "Quinn",
+      "key": 133,
+      "displayName": "奎因",
+      "displayTitle": "德玛西亚之翼",
+      "fullName": "德玛西亚之翼 奎因",
+      "roles": [
+        "射手",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Quinn.png",
+      "iconFile": "Quinn.png"
+    },
+    {
+      "id": "Syndra",
+      "key": 134,
+      "displayName": "辛德拉",
+      "displayTitle": "暗黑元首",
+      "fullName": "暗黑元首 辛德拉",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Syndra.png",
+      "iconFile": "Syndra.png"
+    },
+    {
+      "id": "AurelionSol",
+      "key": 136,
+      "displayName": "奥瑞利安·索尔",
+      "displayTitle": "铸星龙王",
+      "fullName": "铸星龙王 奥瑞利安·索尔",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/AurelionSol.png",
+      "iconFile": "AurelionSol.png"
+    },
+    {
+      "id": "Kayn",
+      "key": 141,
+      "displayName": "凯隐",
+      "displayTitle": "影流之镰",
+      "fullName": "影流之镰 凯隐",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Kayn.png",
+      "iconFile": "Kayn.png"
+    },
+    {
+      "id": "Zoe",
+      "key": 142,
+      "displayName": "佐伊",
+      "displayTitle": "暮光星灵",
+      "fullName": "暮光星灵 佐伊",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Zoe.png",
+      "iconFile": "Zoe.png"
+    },
+    {
+      "id": "Zyra",
+      "key": 143,
+      "displayName": "婕拉",
+      "displayTitle": "荆棘之兴",
+      "fullName": "荆棘之兴 婕拉",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Zyra.png",
+      "iconFile": "Zyra.png"
+    },
+    {
+      "id": "Kaisa",
+      "key": 145,
+      "displayName": "卡莎",
+      "displayTitle": "虚空之女",
+      "fullName": "虚空之女 卡莎",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Kaisa.png",
+      "iconFile": "Kaisa.png"
+    },
+    {
+      "id": "Seraphine",
+      "key": 147,
+      "displayName": "萨勒芬妮",
+      "displayTitle": "星籁歌姬",
+      "fullName": "星籁歌姬 萨勒芬妮",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Seraphine.png",
+      "iconFile": "Seraphine.png"
+    },
+    {
+      "id": "Gnar",
+      "key": 150,
+      "displayName": "纳尔",
+      "displayTitle": "迷失之牙",
+      "fullName": "迷失之牙 纳尔",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "怒气",
+      "iconPath": "assets/champion-icons/Gnar.png",
+      "iconFile": "Gnar.png"
+    },
+    {
+      "id": "Zac",
+      "key": 154,
+      "displayName": "扎克",
+      "displayTitle": "生化魔人",
+      "fullName": "生化魔人 扎克",
+      "roles": [
+        "坦克",
+        "战士"
+      ],
+      "resource": "无",
+      "iconPath": "assets/champion-icons/Zac.png",
+      "iconFile": "Zac.png"
+    },
+    {
+      "id": "Yasuo",
+      "key": 157,
+      "displayName": "亚索",
+      "displayTitle": "疾风剑豪",
+      "fullName": "疾风剑豪 亚索",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "剑意",
+      "iconPath": "assets/champion-icons/Yasuo.png",
+      "iconFile": "Yasuo.png"
+    },
+    {
+      "id": "Velkoz",
+      "key": 161,
+      "displayName": "维克兹",
+      "displayTitle": "虚空之眼",
+      "fullName": "虚空之眼 维克兹",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Velkoz.png",
+      "iconFile": "Velkoz.png"
+    },
+    {
+      "id": "Taliyah",
+      "key": 163,
+      "displayName": "塔莉垭",
+      "displayTitle": "岩雀",
+      "fullName": "岩雀 塔莉垭",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Taliyah.png",
+      "iconFile": "Taliyah.png"
+    },
+    {
+      "id": "Camille",
+      "key": 164,
+      "displayName": "卡蜜尔",
+      "displayTitle": "青钢影",
+      "fullName": "青钢影 卡蜜尔",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Camille.png",
+      "iconFile": "Camille.png"
+    },
+    {
+      "id": "Akshan",
+      "key": 166,
+      "displayName": "阿克尚",
+      "displayTitle": "影哨",
+      "fullName": "影哨 阿克尚",
+      "roles": [
+        "射手",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Akshan.png",
+      "iconFile": "Akshan.png"
+    },
+    {
+      "id": "Belveth",
+      "key": 200,
+      "displayName": "卑尔维斯",
+      "displayTitle": "虚空女皇",
+      "fullName": "虚空女皇 卑尔维斯",
+      "roles": [
+        "战士"
+      ],
+      "resource": "",
+      "iconPath": "assets/champion-icons/Belveth.png",
+      "iconFile": "Belveth.png"
+    },
+    {
+      "id": "Braum",
+      "key": 201,
+      "displayName": "布隆",
+      "displayTitle": "弗雷尔卓德之心",
+      "fullName": "弗雷尔卓德之心 布隆",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Braum.png",
+      "iconFile": "Braum.png"
+    },
+    {
+      "id": "Jhin",
+      "key": 202,
+      "displayName": "烬",
+      "displayTitle": "戏命师",
+      "fullName": "戏命师 烬",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Jhin.png",
+      "iconFile": "Jhin.png"
+    },
+    {
+      "id": "Kindred",
+      "key": 203,
+      "displayName": "千珏",
+      "displayTitle": "永猎双子",
+      "fullName": "永猎双子 千珏",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Kindred.png",
+      "iconFile": "Kindred.png"
+    },
+    {
+      "id": "Zeri",
+      "key": 221,
+      "displayName": "泽丽",
+      "displayTitle": "祖安花火",
+      "fullName": "祖安花火 泽丽",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Zeri.png",
+      "iconFile": "Zeri.png"
+    },
+    {
+      "id": "Jinx",
+      "key": 222,
+      "displayName": "金克丝",
+      "displayTitle": "暴走萝莉",
+      "fullName": "暴走萝莉 金克丝",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Jinx.png",
+      "iconFile": "Jinx.png"
+    },
+    {
+      "id": "TahmKench",
+      "key": 223,
+      "displayName": "塔姆",
+      "displayTitle": "河流之王",
+      "fullName": "河流之王 塔姆",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/TahmKench.png",
+      "iconFile": "TahmKench.png"
+    },
+    {
+      "id": "Briar",
+      "key": 233,
+      "displayName": "贝蕾亚",
+      "displayTitle": "狂厄蔷薇",
+      "fullName": "狂厄蔷薇 贝蕾亚",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "怒气",
+      "iconPath": "assets/champion-icons/Briar.png",
+      "iconFile": "Briar.png"
+    },
+    {
+      "id": "Viego",
+      "key": 234,
+      "displayName": "佛耶戈",
+      "displayTitle": "破败之王",
+      "fullName": "破败之王 佛耶戈",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "无",
+      "iconPath": "assets/champion-icons/Viego.png",
+      "iconFile": "Viego.png"
+    },
+    {
+      "id": "Senna",
+      "key": 235,
+      "displayName": "赛娜",
+      "displayTitle": "涤魂圣枪",
+      "fullName": "涤魂圣枪 赛娜",
+      "roles": [
+        "辅助",
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Senna.png",
+      "iconFile": "Senna.png"
+    },
+    {
+      "id": "Lucian",
+      "key": 236,
+      "displayName": "卢锡安",
+      "displayTitle": "圣枪游侠",
+      "fullName": "圣枪游侠 卢锡安",
+      "roles": [
+        "射手",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Lucian.png",
+      "iconFile": "Lucian.png"
+    },
+    {
+      "id": "Zed",
+      "key": 238,
+      "displayName": "劫",
+      "displayTitle": "影流之主",
+      "fullName": "影流之主 劫",
+      "roles": [
+        "刺客"
+      ],
+      "resource": "能量",
+      "iconPath": "assets/champion-icons/Zed.png",
+      "iconFile": "Zed.png"
+    },
+    {
+      "id": "Kled",
+      "key": 240,
+      "displayName": "克烈",
+      "displayTitle": "暴怒骑士",
+      "fullName": "暴怒骑士 克烈",
+      "roles": [
+        "战士"
+      ],
+      "resource": "勇气",
+      "iconPath": "assets/champion-icons/Kled.png",
+      "iconFile": "Kled.png"
+    },
+    {
+      "id": "Ekko",
+      "key": 245,
+      "displayName": "艾克",
+      "displayTitle": "时间刺客",
+      "fullName": "时间刺客 艾克",
+      "roles": [
+        "刺客",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ekko.png",
+      "iconFile": "Ekko.png"
+    },
+    {
+      "id": "Qiyana",
+      "key": 246,
+      "displayName": "奇亚娜",
+      "displayTitle": "元素女皇",
+      "fullName": "元素女皇 奇亚娜",
+      "roles": [
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Qiyana.png",
+      "iconFile": "Qiyana.png"
+    },
+    {
+      "id": "Vi",
+      "key": 254,
+      "displayName": "蔚",
+      "displayTitle": "皮城执法官",
+      "fullName": "皮城执法官 蔚",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Vi.png",
+      "iconFile": "Vi.png"
+    },
+    {
+      "id": "Aatrox",
+      "key": 266,
+      "displayName": "亚托克斯",
+      "displayTitle": "暗裔剑魔",
+      "fullName": "暗裔剑魔 亚托克斯",
+      "roles": [
+        "战士"
+      ],
+      "resource": "鲜血魔井",
+      "iconPath": "assets/champion-icons/Aatrox.png",
+      "iconFile": "Aatrox.png"
+    },
+    {
+      "id": "Nami",
+      "key": 267,
+      "displayName": "娜美",
+      "displayTitle": "唤潮鲛姬",
+      "fullName": "唤潮鲛姬 娜美",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Nami.png",
+      "iconFile": "Nami.png"
+    },
+    {
+      "id": "Azir",
+      "key": 268,
+      "displayName": "阿兹尔",
+      "displayTitle": "沙漠皇帝",
+      "fullName": "沙漠皇帝 阿兹尔",
+      "roles": [
+        "法师",
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Azir.png",
+      "iconFile": "Azir.png"
+    },
+    {
+      "id": "Yuumi",
+      "key": 350,
+      "displayName": "悠米",
+      "displayTitle": "魔法猫咪",
+      "fullName": "魔法猫咪 悠米",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Yuumi.png",
+      "iconFile": "Yuumi.png"
+    },
+    {
+      "id": "Samira",
+      "key": 360,
+      "displayName": "莎弥拉",
+      "displayTitle": "沙漠玫瑰",
+      "fullName": "沙漠玫瑰 莎弥拉",
+      "roles": [
+        "射手",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Samira.png",
+      "iconFile": "Samira.png"
+    },
+    {
+      "id": "Thresh",
+      "key": 412,
+      "displayName": "锤石",
+      "displayTitle": "魂锁典狱长",
+      "fullName": "魂锁典狱长 锤石",
+      "roles": [
+        "辅助",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Thresh.png",
+      "iconFile": "Thresh.png"
+    },
+    {
+      "id": "Illaoi",
+      "key": 420,
+      "displayName": "俄洛伊",
+      "displayTitle": "海兽祭司",
+      "fullName": "海兽祭司 俄洛伊",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Illaoi.png",
+      "iconFile": "Illaoi.png"
+    },
+    {
+      "id": "RekSai",
+      "key": 421,
+      "displayName": "雷克塞",
+      "displayTitle": "虚空遁地兽",
+      "fullName": "虚空遁地兽 雷克塞",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "怒气",
+      "iconPath": "assets/champion-icons/RekSai.png",
+      "iconFile": "RekSai.png"
+    },
+    {
+      "id": "Ivern",
+      "key": 427,
+      "displayName": "艾翁",
+      "displayTitle": "翠神",
+      "fullName": "翠神 艾翁",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ivern.png",
+      "iconFile": "Ivern.png"
+    },
+    {
+      "id": "Kalista",
+      "key": 429,
+      "displayName": "卡莉丝塔",
+      "displayTitle": "复仇之矛",
+      "fullName": "复仇之矛 卡莉丝塔",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Kalista.png",
+      "iconFile": "Kalista.png"
+    },
+    {
+      "id": "Bard",
+      "key": 432,
+      "displayName": "巴德",
+      "displayTitle": "星界游神",
+      "fullName": "星界游神 巴德",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Bard.png",
+      "iconFile": "Bard.png"
+    },
+    {
+      "id": "Rakan",
+      "key": 497,
+      "displayName": "洛",
+      "displayTitle": "幻翎",
+      "fullName": "幻翎 洛",
+      "roles": [
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Rakan.png",
+      "iconFile": "Rakan.png"
+    },
+    {
+      "id": "Xayah",
+      "key": 498,
+      "displayName": "霞",
+      "displayTitle": "逆羽",
+      "fullName": "逆羽 霞",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Xayah.png",
+      "iconFile": "Xayah.png"
+    },
+    {
+      "id": "Ornn",
+      "key": 516,
+      "displayName": "奥恩",
+      "displayTitle": "山隐之焰",
+      "fullName": "山隐之焰 奥恩",
+      "roles": [
+        "坦克"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Ornn.png",
+      "iconFile": "Ornn.png"
+    },
+    {
+      "id": "Sylas",
+      "key": 517,
+      "displayName": "塞拉斯",
+      "displayTitle": "解脱者",
+      "fullName": "解脱者 塞拉斯",
+      "roles": [
+        "法师",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Sylas.png",
+      "iconFile": "Sylas.png"
+    },
+    {
+      "id": "Neeko",
+      "key": 518,
+      "displayName": "妮蔻",
+      "displayTitle": "万花通灵",
+      "fullName": "万花通灵 妮蔻",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Neeko.png",
+      "iconFile": "Neeko.png"
+    },
+    {
+      "id": "Aphelios",
+      "key": 523,
+      "displayName": "厄斐琉斯",
+      "displayTitle": "残月之肃",
+      "fullName": "残月之肃 厄斐琉斯",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Aphelios.png",
+      "iconFile": "Aphelios.png"
+    },
+    {
+      "id": "Rell",
+      "key": 526,
+      "displayName": "芮尔",
+      "displayTitle": "镕铁少女",
+      "fullName": "镕铁少女 芮尔",
+      "roles": [
+        "坦克",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Rell.png",
+      "iconFile": "Rell.png"
+    },
+    {
+      "id": "Pyke",
+      "key": 555,
+      "displayName": "派克",
+      "displayTitle": "血港鬼影",
+      "fullName": "血港鬼影 派克",
+      "roles": [
+        "辅助",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Pyke.png",
+      "iconFile": "Pyke.png"
+    },
+    {
+      "id": "Vex",
+      "key": 711,
+      "displayName": "薇古丝",
+      "displayTitle": "愁云使者",
+      "fullName": "愁云使者 薇古丝",
+      "roles": [
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Vex.png",
+      "iconFile": "Vex.png"
+    },
+    {
+      "id": "Yone",
+      "key": 777,
+      "displayName": "永恩",
+      "displayTitle": "封魔剑魂",
+      "fullName": "封魔剑魂 永恩",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "剑意",
+      "iconPath": "assets/champion-icons/Yone.png",
+      "iconFile": "Yone.png"
+    },
+    {
+      "id": "Ambessa",
+      "key": 799,
+      "displayName": "安蓓萨",
+      "displayTitle": "铁血狼母",
+      "fullName": "铁血狼母 安蓓萨",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "能量",
+      "iconPath": "assets/champion-icons/Ambessa.png",
+      "iconFile": "Ambessa.png"
+    },
+    {
+      "id": "Mel",
+      "key": 800,
+      "displayName": "梅尔",
+      "displayTitle": "流光镜影",
+      "fullName": "流光镜影 梅尔",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Mel.png",
+      "iconFile": "Mel.png"
+    },
+    {
+      "id": "Yunara",
+      "key": 804,
+      "displayName": "芸阿娜",
+      "displayTitle": "不破之誓",
+      "fullName": "不破之誓 芸阿娜",
+      "roles": [
+        "射手"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Yunara.png",
+      "iconFile": "Yunara.png"
+    },
+    {
+      "id": "Sett",
+      "key": 875,
+      "displayName": "瑟提",
+      "displayTitle": "腕豪",
+      "fullName": "腕豪 瑟提",
+      "roles": [
+        "战士",
+        "坦克"
+      ],
+      "resource": "豪意",
+      "iconPath": "assets/champion-icons/Sett.png",
+      "iconFile": "Sett.png"
+    },
+    {
+      "id": "Lillia",
+      "key": 876,
+      "displayName": "莉莉娅",
+      "displayTitle": "含羞蓓蕾",
+      "fullName": "含羞蓓蕾 莉莉娅",
+      "roles": [
+        "战士",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Lillia.png",
+      "iconFile": "Lillia.png"
+    },
+    {
+      "id": "Gwen",
+      "key": 887,
+      "displayName": "格温",
+      "displayTitle": "灵罗娃娃",
+      "fullName": "灵罗娃娃 格温",
+      "roles": [
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Gwen.png",
+      "iconFile": "Gwen.png"
+    },
+    {
+      "id": "Renata",
+      "key": 888,
+      "displayName": "烈娜塔 · 戈拉斯克",
+      "displayTitle": "炼金男爵",
+      "fullName": "炼金男爵 烈娜塔 · 戈拉斯克",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Renata.png",
+      "iconFile": "Renata.png"
+    },
+    {
+      "id": "Aurora",
+      "key": 893,
+      "displayName": "阿萝拉",
+      "displayTitle": "双界灵兔",
+      "fullName": "双界灵兔 阿萝拉",
+      "roles": [
+        "法师",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Aurora.png",
+      "iconFile": "Aurora.png"
+    },
+    {
+      "id": "Nilah",
+      "key": 895,
+      "displayName": "尼菈",
+      "displayTitle": "不羁之悦",
+      "fullName": "不羁之悦 尼菈",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Nilah.png",
+      "iconFile": "Nilah.png"
+    },
+    {
+      "id": "KSante",
+      "key": 897,
+      "displayName": "奎桑提",
+      "displayTitle": "纳祖芒荣耀",
+      "fullName": "纳祖芒荣耀 奎桑提",
+      "roles": [
+        "坦克",
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/KSante.png",
+      "iconFile": "KSante.png"
+    },
+    {
+      "id": "Smolder",
+      "key": 901,
+      "displayName": "斯莫德",
+      "displayTitle": "炽炎雏龙",
+      "fullName": "炽炎雏龙 斯莫德",
+      "roles": [
+        "射手",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Smolder.png",
+      "iconFile": "Smolder.png"
+    },
+    {
+      "id": "Milio",
+      "key": 902,
+      "displayName": "米利欧",
+      "displayTitle": "明烛",
+      "fullName": "明烛 米利欧",
+      "roles": [
+        "辅助",
+        "法师"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Milio.png",
+      "iconFile": "Milio.png"
+    },
+    {
+      "id": "Zaahen",
+      "key": 904,
+      "displayName": "亚恒",
+      "displayTitle": "不落魔锋",
+      "fullName": "不落魔锋 亚恒",
+      "roles": [
+        "战士",
+        "刺客"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Zaahen.png",
+      "iconFile": "Zaahen.png"
+    },
+    {
+      "id": "Hwei",
+      "key": 910,
+      "displayName": "彗",
+      "displayTitle": "异画师",
+      "fullName": "异画师 彗",
+      "roles": [
+        "法师",
+        "辅助"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Hwei.png",
+      "iconFile": "Hwei.png"
+    },
+    {
+      "id": "Naafiri",
+      "key": 950,
+      "displayName": "纳亚菲利",
+      "displayTitle": "百裂冥犬",
+      "fullName": "百裂冥犬 纳亚菲利",
+      "roles": [
+        "刺客",
+        "战士"
+      ],
+      "resource": "法力",
+      "iconPath": "assets/champion-icons/Naafiri.png",
+      "iconFile": "Naafiri.png"
+    }
+  ]
+}

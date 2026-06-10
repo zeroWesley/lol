@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英雄联盟对局分析</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">LOL</div>
+        <div>
+          <strong>英雄联盟对局分析</strong>
+          <span>对位与阵容补位工具</span>
+        </div>
+      </div>
+      <div class="top-meta">
+        <span class="status"><i></i>Global 数据</span>
+        <span class="status" id="patchLabel">版本读取中</span>
+        <button class="icon-btn" id="resetAll" title="重置本地数据" aria-label="重置本地数据">↻</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="settings-band">
+      <div class="setting-block">
+        <label for="rankSelect">当前段位</label>
+        <select id="rankSelect">
+          <option value="all">未设置 / 通用</option>
+          <option value="iron">黑铁</option><option value="bronze">青铜</option>
+          <option value="silver">白银</option><option value="gold">黄金</option>
+          <option value="platinum">铂金</option><option value="emerald">翡翠</option>
+          <option value="diamond">钻石</option><option value="master">大师</option>
+          <option value="grandmaster">宗师</option><option value="challenger">王者</option>
+        </select>
+      </div>
+      <div class="setting-block favorites-block">
+        <div class="setting-heading"><label>擅长英雄</label><span>会影响推荐顺序</span></div>
+        <div class="favorites" id="favorites"></div>
+        <button class="add-favorite" data-picker="favorite">＋ 添加英雄</button>
+      </div>
+    </section>
+
+    <nav class="mode-tabs" aria-label="分析模式">
+      <button class="mode-tab active" data-mode="matchup">单路对位分析</button>
+      <button class="mode-tab" data-mode="draft">对局分析</button>
+    </nav>
+
+    <section class="mode active" id="matchupMode">
+      <div class="work-grid">
+        <section class="input-panel">
+          <header class="section-head">
+            <div><span class="eyebrow">MATCHUP</span><h1>选择敌方对位英雄</h1></div>
+            <button class="text-btn" id="clearMatchup">清空</button>
+          </header>
+          <div class="field-label">你的分路</div>
+          <div class="lane-segment" id="matchupLanes"></div>
+          <div class="field-label">敌方英雄</div>
+          <button class="hero-select empty" id="enemyPicker">
+            <span class="empty-portrait">＋</span>
+            <span><strong>选择敌方英雄</strong><small>将按当前分路筛选</small></span>
+          </button>
+          <button class="primary-btn full" id="runMatchup">生成对位推荐</button>
+          <div class="recent-wrap">
+            <div class="field-label">最近分析</div>
+            <div class="recent-list" id="matchupHistory"></div>
+          </div>
+        </section>
+        <section class="result-panel" id="matchupResult">
+          <div class="empty-result">
+            <span class="result-symbol">◇</span>
+            <h2>等待分析</h2>
+            <p>选择分路和敌方英雄后，将给出 4 个按优先级排列的推荐。</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="mode" id="draftMode">
+      <div class="draft-layout">
+        <section class="draft-panel">
+          <header class="section-head">
+            <div><span class="eyebrow">DRAFT</span><h1>录入当前已知阵容</h1></div>
+            <button class="text-btn" id="clearDraft">清空阵容</button>
+          </header>
+          <div class="target-wrap">
+            <div><strong>待分析位置</strong><small>必选，系统只推荐该位置英雄</small></div>
+            <div class="lane-segment compact" id="targetLanes"></div>
+          </div>
+          <div class="teams">
+            <div class="team-column">
+              <header><strong><i class="team-dot ally"></i>己方阵容</strong><span id="allyCount">0 / 5</span></header>
+              <div class="slots" id="allySlots"></div>
+            </div>
+            <div class="team-column enemy-team">
+              <header><strong><i class="team-dot enemy"></i>敌方阵容</strong><span id="enemyCount">0 / 5</span></header>
+              <div class="slots" id="enemySlots"></div>
+            </div>
+          </div>
+          <div class="draft-actions">
+            <p id="draftValidation">请先确认待分析位置。</p>
+            <button class="primary-btn" id="runDraft">生成补位推荐</button>
+          </div>
+        </section>
+        <section class="draft-result" id="draftResult">
+          <div class="empty-result">
+            <span class="result-symbol">◇</span>
+            <h2>等待阵容信息</h2>
+            <p>已知英雄可以不完整，但必须确认待分析位置。</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="pickerModal" aria-hidden="true">
+    <section class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <header>
+        <div><h2 id="pickerTitle">选择英雄</h2><p id="pickerContext">按位置筛选或直接搜索</p></div>
+        <button class="icon-btn" id="closePicker" aria-label="关闭">×</button>
+      </header>
+      <div class="picker-tools">
+        <div class="lane-segment compact" id="pickerLanes"></div>
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="championSearch" placeholder="搜索英雄" aria-label="搜索英雄">
+        </label>
+      </div>
+      <div class="champion-grid" id="championGrid"></div>
+      <footer>
+        <span id="pickerStatus">请选择一个英雄</span>
+        <div>
+          <button class="secondary-btn" id="cancelPicker">取消</button>
+          <button class="primary-btn" id="confirmPicker" disabled>确认选择</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
